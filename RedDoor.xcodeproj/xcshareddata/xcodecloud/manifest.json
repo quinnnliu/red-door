@@ -1,0 +1,9 @@
+{
+  "id" : "5fb73cd6-899d-48e5-b86a-02245a1fc61e",
+  "targets" : [
+    {
+      "id" : "b952a451-f895-4c97-8d88-c0469f8237cc",
+      "name" : "RedDoor"
+    }
+  ]
+}
