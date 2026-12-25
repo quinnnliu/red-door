@@ -319,6 +319,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSEncryptionExportComplianceCode = No;
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need camera access to let you take photos of items to create them in the app.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We need photo library access to let you add photos to items created in the app.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "When creating an item in the app, we need access to the photo library in case you want to assign pre-taken photos to an item.";
@@ -356,6 +357,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSEncryptionExportComplianceCode = No;
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need camera access to let you take photos of items to create them in the app.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We need photo library access to let you add photos to items created in the app.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "When creating an item in the app, we need access to the photo library in case you want to assign pre-taken photos to an item.";
