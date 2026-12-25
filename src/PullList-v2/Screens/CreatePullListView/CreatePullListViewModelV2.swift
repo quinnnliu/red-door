@@ -7,6 +7,22 @@
 
 import SwiftUI
 
+enum PullListCreateError: LocalizedError {
+    case missingAddress
+    case invalidDates
+    case missingClient
+    case missingRooms
+
+    var errorDescription: String? {
+        switch self {
+        case .missingAddress: "You must enter an address"
+        case .invalidDates: "Install date must be on or before uninstall date"
+        case .missingClient: "Enter a client"
+        case .missingRooms: "You need at least one room"
+        }
+    }
+}
+
 @Observable
 final class CreatePullListViewModelV2 {
     private let pullListRepo: PullListRepository = .init()
@@ -19,9 +35,15 @@ final class CreatePullListViewModelV2 {
     var showAlert: Bool = false
     var alertText: String = ""
     
-    var createButtonDisabled: Bool {
-        return pullListState.uninstallDate < .now || pullListState.roomIds.isEmpty || pullListState.clientId.isEmpty || pullListState.installDate > pullListState.uninstallDate
+    var createErrorReason: PullListCreateError? {
+        if !pullListState.address.isInitialized() { return .missingAddress }
+        if pullListState.installDate > pullListState.uninstallDate { return .invalidDates }
+        if pullListState.clientId.trimmedOrNil == nil { return .missingClient }
+        if pullListState.roomIds.isEmpty { return .missingRooms }
+        return nil
     }
+
+    var canCreate: Bool { createErrorReason == nil }
     
     init() {
         self.pullListState = PullListV2(

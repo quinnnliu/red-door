@@ -88,6 +88,13 @@ struct CreatePullListViewV2: View {
                     }
                 }
                 
+                if let reason = viewModel.createErrorReason?.errorDescription {
+                    Text(reason)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+
                 RDButton(
                     style: .red,
                     size: .default,
@@ -100,7 +107,7 @@ struct CreatePullListViewV2: View {
                         dismiss()
                     }
                 }
-                .disabled(viewModel.createButtonDisabled)
+                .disabled(!viewModel.canCreate)
                 .padding(.bottom, 16)
                 
             }
